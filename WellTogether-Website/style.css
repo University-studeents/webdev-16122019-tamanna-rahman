@@ -195,7 +195,6 @@ button:focus-visible {
         height: 280px;
     }
 }
-/* Website footer */
 
 .site-footer {
     background-color: var(--green);
@@ -274,5 +273,267 @@ button:focus-visible {
 
     .footer-bottom {
         flex-direction: column;
+    }
+}
+
+.signature-calm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    margin: 70px auto;
+    padding: 40px;
+    background: radial-gradient(
+        ellipse at left,
+        #e0e9d8,
+        #f8f5ed 75%
+    );
+    border-radius: 20px;
+}
+
+
+.bloom-stage {
+    position: relative;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.botanical-bloom {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(10deg);
+}
+
+.petal {
+    position: absolute;
+    width: 80px;
+    height: 135px;
+    left: -40px;
+    bottom: 0;
+    border-radius: 90% 12% 85% 15%;
+    transform-origin: 50% 100%;
+
+    background: linear-gradient(
+        115deg,
+        #e4ecd3,
+        #9ab99b 45%,
+        #497961
+    );
+
+    box-shadow:
+        inset 5px 3px 12px #ffffff55,
+        6px 10px 20px #254d4025;
+
+    transform: rotate(var(--angle)) rotateY(25deg);
+}
+
+.bloom-centre {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    left: -24px;
+    top: -24px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 25% 25%,
+        #f8f3d9,
+        #c6cfaa,
+        #739078
+    );
+
+    transform: translateZ(30px);
+}
+
+.bloom-ring {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid #8ba98f66;
+    border-radius: 50%;
+    transform: rotateX(35deg);
+}
+
+.second-ring {
+    width: 300px;
+    height: 300px;
+    transform: rotateY(45deg) rotateZ(25deg);
+}
+
+
+@keyframes bloomFloat {
+    0% {
+        transform: translateY(8px)
+            rotateY(-25deg) rotateZ(-10deg);
+    }
+
+    50% {
+        transform: translateY(-15px)
+            rotateY(35deg) rotateZ(12deg);
+    }
+
+    100% {
+        transform: translateY(0)
+            rotateY(10deg) rotateZ(0deg);
+    }
+}
+
+.calm-content {
+    color: #254d40;
+}
+
+.calm-content .calm-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.calm-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 0 0 20px;
+}
+
+.calm-content h2 em {
+    display: block;
+    color: #62846b;
+}
+
+.calm-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+
+@media (max-width: 768px) {
+    .signature-calm {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px 15px;
+        margin: 40px auto;
+        text-align: center;
+    }
+
+    .bloom-stage {
+        height: 300px;
+        transform: scale(0.85);
+    }
+
+    .calm-content h2 {
+        font-size: 34px;
+    }
+
+    .calm-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .botanical-bloom {
+        animation: none;
+    }
+}
+
+/* Interactive botanical movement */
+
+
+/* Final automatic botanical animation */
+
+.botanical-bloom {
+    animation: gentleBloom 6s ease-in-out infinite;
+    animation-play-state: running;
+}
+
+.botanical-bloom.is-paused {
+    animation-play-state: paused;
+}
+
+@keyframes gentleBloom {
+    0%, 100% {
+        transform: translateY(0)
+            rotateY(10deg) rotateZ(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px)
+            rotateY(40deg) rotateZ(25deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botanical-bloom {
+        animation: none;
+    }
+}
+
+
+@keyframes gentleBloom {
+    0%, 100% {
+        transform: translateY(0)
+            rotateY(10deg) rotateZ(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px)
+            rotateY(40deg) rotateZ(25deg);
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .bloom-stage:hover .botanical-bloom {
+        animation: none;
+    }
+}
+/* Animation control button */
+
+.signature-calm {
+    position: relative;
+    padding-bottom: 60px;
+}
+
+.bloom-toggle {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #527568;
+    border-radius: 50%;
+    background: transparent;
+    color: #254d40;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.bloom-toggle:hover {
+    background: #e0e9d8;
+}
+
+.bloom-toggle:focus-visible {
+    outline: 2px solid #254d40;
+    outline-offset: 4px;
+}
+
+.botanical-bloom.is-paused {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bloom-toggle {
+        display: none;
     }
 }
