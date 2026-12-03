@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Services | WellTogether</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">Skip to main content</a>
+
+    <!-- Header and navigation -->
+
+    <header>
+        <div class="brand">WellTogether</div>
+
+        <button class="menu" type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="services.html" aria-current="page">Services</a>
+            <a href="events.html">Events</a>
+            <a href="booking.html">Booking</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="wrap">
+
+        <!-- Page introduction -->
+
+        <section class="services-intro">
+            <h1>Find the right support<br>
+                for your wellbeing.
+            </h1>
+
+            <p>
+                Explore mental health support, mindfulness activities
+                and community services designed to help you feel
+                supported, connected and empowered.
+            </p>
+        </section>
+
+        <!-- Search and category filters -->
+
+        <section class="service-controls"
+                 aria-label="Find wellbeing services">
+
+            <div class="service-search">
+                <label for="serviceSearch">Search services</label>
+
+                <input type="search"
+                       id="serviceSearch"
+                       placeholder="Search wellbeing services...">
+            </div>
+
+            <div class="service-filters">
+
+                <button type="button"
+                        class="filter-btn active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    All Services
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="mental-health"
+                        aria-pressed="false">
+                    Mental Health
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="mindfulness"
+                        aria-pressed="false">
+                    Mindfulness
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="social-support"
+                        aria-pressed="false">
+                    Social Support
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Service cards -->
+
+        <section class="services-grid"
+                 aria-label="Available wellbeing services">
+
+            <!-- Mental health support -->
+
+            <article class="service-card"
+                     data-category="mental-health"
+data-keywords="anxiety depression counselling therapy stress emotional support">
+
+                <img src="images/Service-1.jpg"
+                     alt="Two people having a supportive conversation"
+                     loading="lazy">
+
+                <div class="service-card-content">
+
+                    <h2>Mental Health Support</h2>
+
+                    <p>
+                        A safe and welcoming space to discuss your
+                        feelings, explore emotional wellbeing and
+                        find the right support for your needs.
+                    </p>
+
+                    <details class="service-details">
+                        <summary>Learn more</summary>
+
+                        <p>
+                            Explore guided wellbeing conversations
+                            and information about available mental
+                            health resources.
+                        </p>
+
+                        <a href="booking.html?service=mental-health"
+                           class="service-book">
+                            Book a session →
+                        </a>
+                    </details>
+
+                </div>
+
+            </article>
+
+            <!-- Mindfulness -->
+
+            <article class="service-card"
+                     data-category="mindfulness"
+data-keywords="yoga breathing relaxation calm meditation stress sleep">
+
+                <img src="images/Service-2.jpg"
+                     alt="A person practising peaceful mindfulness outdoors"
+                     loading="lazy">
+
+                <div class="service-card-content">
+
+                    <h2>Mindfulness &amp; Meditation</h2>
+
+                    <p>
+                        Discover relaxation and mindfulness activities
+                        designed to reduce everyday stress and
+                        support emotional wellbeing.
+                    </p>
+
+                    <details class="service-details">
+                        <summary>Learn more</summary>
+
+                        <p>
+                            Take part in guided breathing, gentle
+                            meditation and relaxation activities
+                            suitable for beginners.
+                        </p>
+
+                        <a href="booking.html?service=mindfulness"
+                           class="service-book">
+                            Book a session →
+                        </a>
+                    </details>
+
+                </div>
+
+            </article>
+
+            <!-- Community and social support -->
+
+            <article class="service-card"
+                     data-category="social-support"
+data-keywords="meeting friends friendship loneliness elderly seniors older people coffee social activities">
+
+                <img src="images/Service-3.jpg"
+                     alt="Older adults enjoying time together in their community"
+                     loading="lazy">
+
+                <div class="service-card-content">
+
+                    <h2>Community &amp; Social Connection</h2>
+
+                    <p>
+                        Meet new people, build meaningful friendships
+                        and feel more connected to your local community,
+                        whatever your age.
+                    </p>
+
+                    <details class="service-details">
+                        <summary>Learn more</summary>
+
+                        <p>
+                            Explore friendly community gatherings
+                            and social activities that welcome
+                            residents of different ages and backgrounds.
+                        </p>
+
+                        <a href="booking.html?service=social-support"
+                           class="service-book">
+                            Book a session →
+                        </a>
+                    </details>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Search results feedback -->
+
+        <p id="serviceResults" role="status" aria-live="polite"></p>
+
+        <p id="noServices" hidden>
+            No matching services found.
+            Please try a different search or category.
+        </p>
+
+        <!-- Support section -->
+
+        <section class="service-support">
+
+            <div>
+                <h2>Not sure where to start?</h2>
+                <p>We are here to help you!</p>
+            </div>
+
+            <a href="contact.html" class="support-button">
+                Contact us
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Website footer -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+                <div class="footer-brand">WellTogether</div>
+                <p>Wellbeing begins with connection.</p>
+                <p>Newham, East London</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+
+                <a href="services.html">Our services</a>
+                <a href="events.html">Upcoming events</a>
+                <a href="community.html">Community stories</a>
+            </div>
+
+            <div>
+                <h3>Get in touch</h3>
+
+                <a href="booking.html">Book a session</a>
+                <a href="contact.html">Contact &amp; support</a>
+
+                <a href="https://www.nhs.uk/mental-health/">
+                    NHS wellbeing resources
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 WellTogether</p>
+            <p>Educational website prototype</p>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
