@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking | WellTogether</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Header and navigation -->
+
+    <header>
+
+        <div class="brand">WellTogether</div>
+
+        <button class="menu"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="events.html">Events</a>
+            <a href="booking.html" aria-current="page">Booking</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </header>
+
+    <main id="main-content" class="wrap">
+
+        <!-- Page introduction -->
+
+        <section class="booking-intro">
+
+            <h1>
+                Take the first step<br>
+                towards feeling better.
+            </h1>
+
+            <p>
+                Book a wellbeing session or community activity
+                in a few simple steps.
+            </p>
+
+        </section>
+
+        <!-- Booking form container -->
+
+        <section class="booking-container"
+                 aria-label="Session booking">
+
+            <!-- Progress indicator -->
+
+            <ol class="booking-progress">
+
+                <li class="progress-step active"
+                    aria-current="step">
+                    <span>1</span>
+                    <p>Choose a session</p>
+                </li>
+
+                <li class="progress-step">
+                    <span>2</span>
+                    <p>Your details</p>
+                </li>
+
+                <li class="progress-step">
+                    <span>3</span>
+                    <p>Review &amp; confirm</p>
+                </li>
+
+            </ol>
+
+            <form id="bookingForm">
+
+
+                <section class="booking-step" data-step="1">
+
+                    <h2 tabindex="-1">Choose your session</h2>
+
+                    <p>
+                        Select an activity or wellbeing service
+                        that suits your needs.
+                    </p>
+
+                    <div class="booking-field">
+
+                        <label for="bookingSession">
+                            Service or event *
+                        </label>
+
+                        <select id="bookingSession"
+                                name="session"
+                                required>
+
+                            <option value="">
+                                Select a session
+                            </option>
+
+                            <optgroup label="Wellbeing services">
+
+                                <option value="mental-health">
+                                    Mental Health Support
+                                </option>
+
+                                <option value="mindfulness">
+                                    Mindfulness &amp; Meditation
+                                </option>
+
+                                <option value="social-support">
+                                    Community &amp; Social Connection
+                                </option>
+
+                            </optgroup>
+
+                            <optgroup label="Upcoming events">
+
+                                <option value="mindful-monday">
+                                    Mindful Monday
+                                </option>
+
+                                <option value="coffee-morning">
+                                    Community Coffee Morning
+                                </option>
+
+                                <option value="wellbeing-workshop">
+                                    Wellbeing Workshop
+                                </option>
+
+                            </optgroup>
+
+                        </select>
+
+                    </div>
+
+                    <div class="booking-field">
+
+                        <label for="bookingDate">
+                            Preferred date *
+                        </label>
+
+                        <input type="date"
+                               id="bookingDate"
+                               name="date"
+                               required>
+
+                    </div>
+
+                    <div class="booking-field">
+
+                        <label for="bookingTime">
+                            Preferred time *
+                        </label>
+
+                        <select id="bookingTime"
+                                name="time"
+                                required>
+
+                            <option value="">Select a time</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="booking-info">
+                        All demonstration sessions are free.
+                    </div>
+
+                    <div class="booking-actions">
+
+                        <button type="button"
+                                class="booking-next">
+                            Continue →
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- STEP 2: Personal details -->
+
+                <section class="booking-step"
+                         data-step="2"
+                         hidden>
+
+                    <h2 tabindex="-1">Your details</h2>
+
+                    <p>
+    Please enter your details to continue
+    with your booking.
+</p>
+
+                    <div class="booking-field">
+
+                        <label for="bookingName">
+                            Full name *
+                        </label>
+
+                        <input type="text"
+                               id="bookingName"
+                               name="fullName"
+                               placeholder="Enter your name"
+                               autocomplete="off"
+                               required>
+
+                    </div>
+
+                    <div class="booking-field">
+
+                        <label for="bookingEmail">
+                            Email address *
+                        </label>
+
+                        <input type="email"
+                               id="bookingEmail"
+                               name="email"
+                               placeholder="example@email.com"
+                               autocomplete="off"
+                               required>
+
+                    </div>
+
+                    <div class="booking-actions">
+
+                        <button type="button"
+                                class="booking-back">
+                            ← Back
+                        </button>
+
+                        <button type="button"
+                                class="booking-next">
+                            Review booking →
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- STEP 3: Review booking -->
+
+                <section class="booking-step"
+                         data-step="3"
+                         hidden>
+
+                    <h2 tabindex="-1">Review your booking</h2>
+
+                    <p>
+                        Please check your information
+                        before confirming.
+                    </p>
+
+                    <div class="booking-review">
+
+                        <dl>
+
+                            <dt>Selected session</dt>
+                            <dd id="reviewSession"></dd>
+
+                            <dt>Date</dt>
+                            <dd id="reviewDate"></dd>
+
+                            <dt>Time</dt>
+                            <dd id="reviewTime"></dd>
+
+                            <dt>Full name</dt>
+                            <dd id="reviewName"></dd>
+
+                            <dt>Email address</dt>
+                            <dd id="reviewEmail"></dd>
+
+                            <dt>Total cost</dt>
+                            <dd>Free</dd>
+
+                        </dl>
+
+                    </div>
+
+                    <div class="booking-actions">
+
+                        <button type="button"
+                                class="booking-back">
+                            ← Back
+                        </button>
+
+                        <button type="submit"
+                                class="booking-confirm">
+                            Confirm booking
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+            <!-- Successful booking message -->
+
+            <section id="bookingSuccess"
+                     class="booking-success"
+                     hidden>
+
+                <div class="success-symbol"
+                     aria-hidden="true">✓</div>
+
+                <h2 tabindex="-1">Booking complete!</h2>
+
+                <p>
+                    Thank you for taking a step towards
+                    your wellbeing.
+                </p>
+
+                <p>
+                    Your booking has been
+                    completed successfully. 
+                </p>
+
+                <a href="index.html" class="return-home">
+                    Return to homepage
+                </a>
+
+                <button type="button" id="newBooking">
+                    Book another session
+                </button>
+
+            </section>
+
+        </section>
+
+        <!-- Additional support -->
+
+        <section class="booking-help">
+
+            <h2>Need a little help?</h2>
+
+            <p>
+                If you need assistance choosing a session,
+                we are here to support you.
+            </p>
+
+            <a href="contact.html">Contact our support team →</a>
+
+        </section>
+
+    </main>
+
+    <!-- Website footer -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+                <div class="footer-brand">WellTogether</div>
+                <p>Wellbeing begins with connection.</p>
+                <p>Newham, East London</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="services.html">Our services</a>
+                <a href="events.html">Upcoming events</a>
+                <a href="community.html">Community stories</a>
+            </div>
+
+            <div>
+                <h3>Get in touch</h3>
+                <a href="booking.html">Book a session</a>
+                <a href="contact.html">Contact &amp; support</a>
+                <a href="https://www.nhs.uk/mental-health/">
+                    NHS wellbeing resources
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 WellTogether</p>
+            <p>Educational website prototype</p>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

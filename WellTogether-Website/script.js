@@ -149,3 +149,345 @@ if (eventDate && resetEvents && eventResults && noEvents) {
 
     filterEvents();
 }
+
+// =================================
+// MULTI-STEP BOOKING FORM
+// =================================
+
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+
+    const bookingSteps = document.querySelectorAll(".booking-step");
+    const progressSteps = document.querySelectorAll(".progress-step");
+    const bookingProgress = document.querySelector(".booking-progress");
+
+    const bookingSession = document.getElementById("bookingSession");
+    const bookingDate = document.getElementById("bookingDate");
+    const bookingTime = document.getElementById("bookingTime");
+    const bookingName = document.getElementById("bookingName");
+    const bookingEmail = document.getElementById("bookingEmail");
+    const bookingSuccess = document.getElementById("bookingSuccess");
+    const newBooking = document.getElementById("newBooking");
+
+    let currentStep = 1;
+
+    // Prevent normal form submission
+
+    bookingForm.noValidate = true;
+
+    // Event information
+
+    const scheduledEvents = {
+
+        "mindful-monday": {
+            date: "2026-12-14",
+            time: "10:00"
+        },
+
+        "coffee-morning": {
+            date: "2026-12-16",
+            time: "11:00"
+        },
+
+        "wellbeing-workshop": {
+            date: "2026-12-19",
+            time: "14:00"
+        }
+
+    };
+
+    // Prevent selection of past dates
+
+    const today = new Date();
+
+    const localToday =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    bookingDate.min = localToday;
+
+    // Automatically set event dates and times
+
+    function updateSession() {
+
+        const selectedSession = bookingSession.value;
+
+        bookingDate.readOnly = false;
+        bookingTime.disabled = false;
+
+        if (Object.hasOwn(scheduledEvents, selectedSession)) {
+
+            const selectedEvent = scheduledEvents[selectedSession];
+
+            bookingDate.value = selectedEvent.date;
+            bookingTime.value = selectedEvent.time;
+
+            bookingDate.readOnly = true;
+            bookingTime.disabled = true;
+
+        } else {
+
+            bookingDate.value = "";
+            bookingTime.value = "";
+
+        }
+    }
+
+    bookingSession.addEventListener("change", updateSession);
+
+    // Preselect a service or event from the URL
+
+    const bookingParams = new URLSearchParams(window.location.search);
+
+    const preselectedSession =
+        bookingParams.get("event") ||
+        bookingParams.get("service");
+
+    if (preselectedSession) {
+
+        const validSession = Array.from(bookingSession.options)
+            .some(option => option.value === preselectedSession);
+
+        if (validSession) {
+
+            bookingSession.value = preselectedSession;
+            updateSession();
+
+        }
+    }
+
+    // Display the selected booking step
+
+    function showBookingStep(step, moveFocus = true) {
+
+        currentStep = step;
+
+        bookingSteps.forEach(section => {
+
+            const sectionStep = Number(section.dataset.step);
+
+            section.hidden = sectionStep !== step;
+
+        });
+
+        progressSteps.forEach((item, index) => {
+
+            const stepNumber = index + 1;
+
+            item.classList.toggle("active", stepNumber === step);
+            item.classList.toggle("completed", stepNumber < step);
+
+            item.querySelector("span").textContent =
+                stepNumber < step ? "✓" : stepNumber;
+
+            item.removeAttribute("aria-current");
+
+            if (stepNumber === step) {
+
+                item.setAttribute("aria-current", "step");
+
+            }
+
+        });
+
+        if (moveFocus) {
+
+            const heading = bookingSteps[step - 1].querySelector("h2");
+
+            heading.focus();
+
+            bookingProgress.scrollIntoView({
+                block: "nearest"
+            });
+
+        }
+    }
+
+    // Validate the current step
+
+    function validateBookingStep(step) {
+
+        const fields = bookingSteps[step - 1]
+            .querySelectorAll("input, select");
+
+        bookingSession.setCustomValidity("");
+        bookingDate.setCustomValidity("");
+        bookingName.setCustomValidity("");
+
+        if (step === 1) {
+
+            if (bookingDate.value &&
+                bookingDate.value < localToday) {
+
+                const eventSelected = Object.hasOwn(
+                    scheduledEvents,
+                    bookingSession.value
+                );
+
+                if (eventSelected) {
+
+                    bookingSession.setCustomValidity(
+                        "This event has already passed. Please select another session."
+                    );
+
+                } else {
+
+                    bookingDate.setCustomValidity(
+                        "Please select today or a future date."
+                    );
+
+                }
+            }
+        }
+
+        if (step === 2 && !bookingName.value.trim()) {
+
+            bookingName.setCustomValidity(
+                "Please enter a valid name."
+            );
+
+        }
+
+        for (const field of fields) {
+
+            if (!field.reportValidity()) {
+
+                return false;
+
+            }
+        }
+
+        return true;
+    }
+
+    // Clear validation messages when editing
+
+    bookingForm.addEventListener("input", event => {
+
+        if (typeof event.target.setCustomValidity === "function") {
+
+            event.target.setCustomValidity("");
+
+        }
+    });
+
+    // Prepare booking review
+
+    function updateBookingReview() {
+
+        const selectedOption =
+            bookingSession.options[bookingSession.selectedIndex];
+
+        const formattedDate = new Date(
+            bookingDate.value + "T12:00:00"
+        ).toLocaleDateString("en-GB", {
+
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+
+        });
+
+        document.getElementById("reviewSession").textContent =
+            selectedOption.textContent.trim();
+
+        document.getElementById("reviewDate").textContent =
+            formattedDate;
+
+        document.getElementById("reviewTime").textContent =
+            bookingTime.value;
+
+        document.getElementById("reviewName").textContent =
+            bookingName.value.trim();
+
+        document.getElementById("reviewEmail").textContent =
+            bookingEmail.value.trim();
+
+    }
+
+    // Continue buttons
+
+    document.querySelectorAll(".booking-next").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            if (!validateBookingStep(currentStep)) {
+
+                return;
+
+            }
+
+            if (currentStep === 2) {
+
+                updateBookingReview();
+
+            }
+
+            showBookingStep(currentStep + 1);
+
+        });
+
+    });
+
+    // Back buttons
+
+    document.querySelectorAll(".booking-back").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            showBookingStep(currentStep - 1);
+
+        });
+
+    });
+
+    // Confirm demonstration booking
+
+    bookingForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (currentStep !== 3) {
+
+            return;
+
+        }
+
+        bookingForm.hidden = true;
+        bookingProgress.hidden = true;
+        bookingSuccess.hidden = false;
+
+        bookingSuccess.querySelector("h2").focus();
+
+    });
+
+    // Start another booking
+
+    newBooking.addEventListener("click", () => {
+
+        bookingForm.reset();
+
+        bookingDate.readOnly = false;
+        bookingTime.disabled = false;
+
+        bookingForm.querySelectorAll("input, select").forEach(field => {
+
+            field.setCustomValidity("");
+
+        });
+
+        bookingSuccess.hidden = true;
+        bookingForm.hidden = false;
+        bookingProgress.hidden = false;
+
+        showBookingStep(1);
+
+    });
+
+    // Initialise booking form
+
+    showBookingStep(1, false);
+
+}
