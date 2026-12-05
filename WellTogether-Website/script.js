@@ -93,3 +93,59 @@ if (serviceSearch) {
 
     filterServices();
 }
+
+// =================================
+// EVENTS DATE FILTERING
+// =================================
+
+const eventDate = document.getElementById("eventDate");
+const resetEvents = document.getElementById("resetEvents");
+const eventCards = document.querySelectorAll(".event-card");
+const eventResults = document.getElementById("eventResults");
+const noEvents = document.getElementById("noEvents");
+
+function filterEvents() {
+
+    const selectedDate = eventDate.value;
+    let visibleEvents = 0;
+
+    eventCards.forEach(card => {
+
+        const cardDate = card.dataset.date;
+
+        const matchesDate =
+            selectedDate === "" ||
+            cardDate === selectedDate;
+
+        card.hidden = !matchesDate;
+
+        if (matchesDate) {
+            visibleEvents++;
+        }
+    });
+
+    noEvents.hidden = visibleEvents !== 0;
+
+    eventResults.textContent =
+        `Showing ${visibleEvents} of ${eventCards.length} events`;
+}
+
+// Calendar interaction
+
+if (eventDate && resetEvents && eventResults && noEvents) {
+
+    eventDate.addEventListener("change", filterEvents);
+
+    // Reset date filter
+
+    resetEvents.addEventListener("click", () => {
+
+        eventDate.value = "";
+
+        filterEvents();
+    });
+
+    // Display all events when the page loads
+
+    filterEvents();
+}

@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Events | WellTogether</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <a class="skip" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Header and navigation -->
+
+    <header>
+
+        <div class="brand">WellTogether</div>
+
+        <button class="menu"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="events.html" aria-current="page">Events</a>
+            <a href="booking.html">Booking</a>
+            <a href="community.html">Community</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </header>
+
+    <main id="main-content" class="wrap">
+
+        <!-- Introduction -->
+
+        <section class="events-intro">
+
+            <h1>Make time for your wellbeing.</h1>
+
+            <p>
+                Discover upcoming workshops, relaxing activities
+                and community gatherings designed to support
+                your wellbeing and bring people together.
+            </p>
+
+        </section>
+
+        <!-- Upcoming events -->
+
+        <section class="events-section"
+                 aria-labelledby="events-heading">
+
+            <h2 id="events-heading">Upcoming events</h2>
+
+            <!-- Date filtering -->
+
+            <div class="event-controls">
+
+                <div class="event-date-filter">
+
+                    <label for="eventDate">
+                        Filter by date
+                    </label>
+
+                    <input type="date" id="eventDate">
+
+                </div>
+
+                <button type="button"
+                        id="resetEvents"
+                        class="reset-events">
+                    Show all dates
+                </button>
+
+            </div>
+
+            <p id="eventResults"
+               role="status"
+               aria-live="polite">
+            </p>
+
+            <!-- Event cards -->
+
+            <div class="events-grid">
+
+                <!-- First event -->
+
+                <article class="event-card"
+                         data-date="2026-12-14">
+
+                    <img src="images/Event-1.jpg"
+                         alt="Adults practising meditation together"
+                         loading="lazy">
+
+                    <div class="event-card-content">
+
+                        <span class="event-category">
+                            Mindfulness
+                        </span>
+
+                        <h3>Mindful Monday</h3>
+
+                        <div class="event-meta">
+
+                            <p>
+                                <time datetime="2026-12-14">
+                                    14 December 2026
+                                </time>
+                            </p>
+
+                            <p>10:00 – 11:00</p>
+
+                        </div>
+
+                        <p class="event-description">
+                            A gentle introduction to breathing,
+                            meditation and relaxation to support
+                            your everyday wellbeing.
+                        </p>
+
+                        <div class="event-card-bottom">
+
+                            <p class="event-price">
+                                Free session
+                            </p>
+
+                            <a href="booking.html?event=mindful-monday"
+                               class="event-book">
+                                Book event →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- Second event -->
+
+                <article class="event-card"
+                         data-date="2026-12-16">
+
+                    <img src="images/Event-2.jpg"
+                         alt="Older adults enjoying coffee and conversation"
+                         loading="lazy">
+
+                    <div class="event-card-content">
+
+                        <span class="event-category">
+                            Social Support
+                        </span>
+
+                        <h3>Community Coffee Morning</h3>
+
+                        <div class="event-meta">
+
+                            <p>
+                                <time datetime="2026-12-16">
+                                    16 December 2026
+                                </time>
+                            </p>
+
+                            <p>11:00 – 12:00</p>
+
+                        </div>
+
+                        <p class="event-description">
+                            A welcoming space to share experiences
+                            and build friendships, particularly
+                            for older residents seeking connection.
+                        </p>
+
+                        <div class="event-card-bottom">
+
+                            <p class="event-price">
+                                Free session
+                            </p>
+
+                            <a href="booking.html?event=coffee-morning"
+                               class="event-book">
+                                Book event →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- Third event -->
+
+                <article class="event-card"
+                         data-date="2026-12-19">
+
+                    <img src="images/Event-3.jpg"
+                         alt="Participants attending a wellbeing workshop"
+                         loading="lazy">
+
+                    <div class="event-card-content">
+
+                        <span class="event-category">
+                            Mental Health
+                        </span>
+
+                        <h3>Wellbeing Workshop</h3>
+
+                        <div class="event-meta">
+
+                            <p>
+                                <time datetime="2026-12-19">
+                                    19 December 2026
+                                </time>
+                            </p>
+
+                            <p>14:00 – 15:00</p>
+
+                        </div>
+
+                        <p class="event-description">
+                            Explore practical strategies to
+                            manage stress and improve your
+                            everyday wellbeing.
+                        </p>
+
+                        <div class="event-card-bottom">
+
+                            <p class="event-price">
+                                Free session
+                            </p>
+
+                            <a href="booking.html?event=wellbeing-workshop"
+                               class="event-book">
+                                Book event →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- No matching events -->
+
+            <div id="noEvents" hidden>
+
+                <h3>No events scheduled for this date.</h3>
+
+                <p>
+                    Try selecting another date or choose
+                    Show all dates to explore our events.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Inclusive support section -->
+
+        <section class="events-support">
+
+            <h2>Everyone is welcome.</h2>
+
+            <p>
+                Whether you're looking to relax, meet new people
+                or improve your wellbeing, there is a place
+                for you at WellTogether.
+            </p>
+
+            <a href="contact.html" class="event-contact">
+                Get in touch
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Website footer -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+
+                <div class="footer-brand">WellTogether</div>
+
+                <p>Wellbeing begins with connection.</p>
+                <p>Newham, East London</p>
+
+            </div>
+
+            <div>
+
+                <h3>Explore</h3>
+
+                <a href="services.html">Our services</a>
+                <a href="events.html">Upcoming events</a>
+                <a href="community.html">Community stories</a>
+
+            </div>
+
+            <div>
+
+                <h3>Get in touch</h3>
+
+                <a href="booking.html">Book a session</a>
+                <a href="contact.html">Contact &amp; support</a>
+
+                <a href="https://www.nhs.uk/mental-health/">
+                    NHS wellbeing resources
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>&copy; 2026 WellTogether</p>
+            <p>Educational website prototype</p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
