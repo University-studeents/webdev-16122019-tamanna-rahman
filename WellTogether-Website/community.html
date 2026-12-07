@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community | WellTogether</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<header>
+    <div class="brand">WellTogether</div>
+
+    <button class="menu" aria-expanded="false" aria-controls="nav">
+        ☰ Menu
+    </button>
+
+    <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="events.html">Events</a>
+        <a href="booking.html">Booking</a>
+        <a href="community.html" aria-current="page">Community</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main id="main-content">
+
+    <!-- Community introduction -->
+
+    <section class="community-intro">
+        <h1>Stronger together.<br>Better together.</h1>
+
+        <p>
+            Discover inspiring stories, celebrate local achievements
+            and connect with a community that cares.
+        </p>
+
+        <img class="community-hero"
+             src="images/Community-1.jpg"
+             alt="Community members enjoying an activity together">
+    </section>
+
+    <!-- Community news -->
+
+    <section class="community-news">
+
+        <h2>Community news</h2>
+
+        <div class="community-grid">
+
+            <article class="community-card">
+
+                <img src="images/Community-2.jpg"
+                     alt="People working together in a community garden"
+                     loading="lazy">
+
+                <div class="community-card-content">
+
+                    <h3>Growing together</h3>
+
+                    <p>
+                        Discover how community gardening can bring
+                        neighbours together and support mental wellbeing.
+                    </p>
+
+                    <details>
+                        <summary>Read more</summary>
+
+                        <p>
+                            Community gardening offers opportunities to
+                            spend time outdoors, learn new skills and
+                            build meaningful relationships with others.
+                        </p>
+
+                        <p>
+                            Beginners are welcome, regardless of their
+                            gardening experience.
+                        </p>
+                    </details>
+
+                </div>
+            </article>
+
+            <article class="community-card">
+
+                <img src="images/Community-3.jpg"
+                     alt="Community members exercising outdoors"
+                     loading="lazy">
+
+                <div class="community-card-content">
+
+                    <h3>Moving towards wellbeing</h3>
+
+                    <p>
+                        Explore how gentle exercise and outdoor
+                        activities can improve physical and
+                        emotional wellbeing.
+                    </p>
+
+                    <details>
+                        <summary>Read more</summary>
+
+                        <p>
+                            Walking and gentle group activities can
+                            encourage healthy routines while creating
+                            opportunities to meet new people.
+                        </p>
+
+                        <p>
+                            Everyone can participate at a pace that
+                            feels comfortable for them.
+                        </p>
+                    </details>
+
+                </div>
+            </article>
+
+            <article class="community-card">
+
+                <img src="images/Community-4.jpg"
+                     alt="Young adults smiling and talking together"
+                     loading="lazy">
+
+                <div class="community-card-content">
+
+                    <h3>Making meaningful connections</h3>
+
+                    <p>
+                        Find out how simple conversations and shared
+                        experiences can help reduce loneliness
+                        and build friendships.
+                    </p>
+
+                    <details>
+                        <summary>Read more</summary>
+
+                        <p>
+                            Social activities provide a welcoming
+                            environment where people can share
+                            experiences and develop friendships.
+                        </p>
+
+                        <p>
+                            Explore our community events to discover
+                            opportunities to connect with others.
+                        </p>
+                    </details>
+
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Community success stories -->
+
+    <section class="community-stories"
+             aria-labelledby="stories-heading">
+
+        <h2 id="stories-heading">Community success stories</h2>
+
+        <p class="stories-intro">
+            Small steps, meaningful connections and positive changes.
+        </p>
+
+        <div class="story-display" aria-live="polite">
+
+            <blockquote id="storyQuote">
+                “Joining a community coffee morning helped me feel
+                less isolated and gave me something to look forward to.”
+            </blockquote>
+
+            <p id="storyName">
+                James, 67 — Illustrative community story
+            </p>
+
+        </div>
+
+        <div class="story-controls">
+
+            <button id="previousStory"
+                    type="button"
+                    aria-label="Previous community story">
+                &#8592;
+            </button>
+
+            <span id="storyCounter">1 / 3</span>
+
+            <button id="nextStory"
+                    type="button"
+                    aria-label="Next community story">
+                &#8594;
+            </button>
+
+        </div>
+
+        <a href="events.html" class="btn">
+            Explore events &rarr;
+        </a>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <div>
+            <div class="footer-brand">WellTogether</div>
+            <p>Wellbeing begins with connection.</p>
+            <p>Newham, East London</p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <a href="services.html">Our services</a>
+            <a href="events.html">Upcoming events</a>
+            <a href="community.html">Community stories</a>
+        </div>
+
+        <div>
+            <h3>Get in touch</h3>
+            <a href="booking.html">Book a session</a>
+            <a href="contact.html">Contact &amp; support</a>
+            <a href="https://www.nhs.uk/mental-health/">
+                NHS wellbeing resources
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 WellTogether |
+            Educational website prototype
+        </p>
+    </div>
+
+</footer>
+
+</body>
+</html>

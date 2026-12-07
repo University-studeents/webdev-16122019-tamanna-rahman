@@ -1724,3 +1724,268 @@ button:focus-visible {
         transition: none;
     }
 }
+
+/* ==================================
+   COMMUNITY PAGE
+================================== */
+
+.community-intro {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 30px;
+    text-align: center;
+}
+
+.community-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #254D40;
+    margin-bottom: 20px;
+}
+
+.community-intro p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #26332D;
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.community-hero {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    display: block;
+}
+
+/* Community news */
+
+.community-news {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px 60px;
+}
+
+.community-news h2,
+.community-stories h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #254D40;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.community-card {
+    background: #FFFFFF;
+    border: 1px solid #E3E8DF;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.community-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(37, 77, 64, 0.12);
+}
+
+.community-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.community-card-content {
+    padding: 24px;
+}
+
+.community-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #254D40;
+    margin-bottom: 14px;
+    line-height: 1.35;
+}
+
+.community-card p {
+    font-size: 15px;
+    color: #26332D;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.community-card details summary {
+    background: #254D40;
+    color: #FFFFFF;
+    padding: 13px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.community-card details[open] summary {
+    margin-bottom: 18px;
+}
+
+/* Community stories */
+
+.community-stories {
+    max-width: 1152px;
+    margin: 0 auto 70px;
+    padding: 45px 40px;
+    background: #E4EDE3;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.community-stories h2 {
+    margin-bottom: 12px;
+}
+
+.stories-intro {
+    font-size: 16px;
+    color: #26332D;
+    margin-bottom: 30px;
+}
+
+.story-display {
+    max-width: 750px;
+    min-height: 130px;
+    margin: 0 auto;
+}
+
+#storyQuote {
+    color: #254D40;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+    margin: 0 0 18px;
+}
+
+#storyName {
+    font-size: 14px;
+    font-weight: 500;
+    color: #254D40;
+}
+
+.story-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.story-controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #254D40;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #254D40;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.story-controls button:hover {
+    background: #254D40;
+    color: #FFFFFF;
+}
+
+#storyCounter {
+    font-size: 14px;
+    color: #254D40;
+}
+
+.community-card summary:focus-visible,
+.story-controls button:focus-visible,
+.community-stories a:focus-visible {
+    outline: 3px solid #254D40;
+    outline-offset: 4px;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1024px) {
+
+    .community-intro h1 {
+        font-size: 44px;
+    }
+
+    .community-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .community-stories {
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .community-intro {
+        padding: 40px 20px 20px;
+    }
+
+    .community-intro h1 {
+        font-size: 36px;
+    }
+
+    .community-hero {
+    height: auto;
+}
+
+    .community-news {
+        padding: 25px 20px 40px;
+    }
+
+    .community-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .community-news h2,
+    .community-stories h2 {
+        font-size: 28px;
+    }
+
+    .community-stories {
+        margin: 0 20px 40px;
+        padding: 30px 20px;
+    }
+
+    #storyQuote {
+        font-size: 18px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .community-card,
+    .story-controls button {
+        transition: none;
+    }
+
+    .community-card:hover {
+        transform: none;
+    }
+}

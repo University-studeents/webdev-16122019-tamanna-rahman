@@ -491,3 +491,71 @@ if (bookingForm) {
     showBookingStep(1, false);
 
 }
+
+// ==================================
+// COMMUNITY SUCCESS STORIES
+// ==================================
+
+const storyQuote = document.getElementById("storyQuote");
+const storyName = document.getElementById("storyName");
+const storyCounter = document.getElementById("storyCounter");
+const previousStory = document.getElementById("previousStory");
+const nextStory = document.getElementById("nextStory");
+
+if (
+    storyQuote &&
+    storyName &&
+    storyCounter &&
+    previousStory &&
+    nextStory
+) {
+
+    const communityStories = [
+        {
+            quote: "Joining a community coffee morning helped me feel less isolated and gave me something to look forward to.",
+            name: "James, 67"
+        },
+        {
+            quote: "Taking part in mindfulness activities helped me find a little calm during stressful university days.",
+            name: "Sarah, 21"
+        },
+        {
+            quote: "Meeting other people in my community reminded me that making time for my own wellbeing is important too.",
+            name: "Emma, 37"
+        }
+    ];
+
+    let currentStory = 0;
+
+    function displayStory() {
+
+        storyQuote.textContent =
+            "“" + communityStories[currentStory].quote + "”";
+
+        storyName.textContent =
+            communityStories[currentStory].name +
+            " — Illustrative community story";
+
+        storyCounter.textContent =
+            (currentStory + 1) + " / " + communityStories.length;
+    }
+
+    nextStory.addEventListener("click", function () {
+
+        currentStory =
+            (currentStory + 1) % communityStories.length;
+
+        displayStory();
+    });
+
+    previousStory.addEventListener("click", function () {
+
+        currentStory =
+            (currentStory - 1 + communityStories.length)
+            % communityStories.length;
+
+        displayStory();
+    });
+
+    displayStory();
+}
