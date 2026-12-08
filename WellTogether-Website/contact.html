@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | WellTogether</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<header>
+
+    <div class="brand">WellTogether</div>
+
+    <button class="menu" aria-expanded="false" aria-controls="nav">
+        ☰ Menu
+    </button>
+
+    <nav id="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="events.html">Events</a>
+        <a href="booking.html">Booking</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+
+</header>
+
+<main id="main-content">
+
+    <!-- Contact introduction -->
+
+    <section class="contact-intro">
+
+        <h1>We're here<br>to listen.</h1>
+
+        <p>
+            Have a question or need support? Reach out to us.
+            You don't have to take the next step alone.
+        </p>
+
+    </section>
+
+    <section class="contact-layout" aria-label="Contact information and form">
+
+        <!-- Contact form -->
+
+        <div class="contact-form-card">
+
+        <form id="contactForm">
+
+    <h2>Send us a message</h2>
+
+    <p>
+        Complete the form below and let us know
+        how we can help.
+    </p>
+
+            <form id="contactForm">
+
+                <div class="contact-field">
+                    <label for="contactName">Full name *</label>
+
+                    <input type="text"
+                           id="contactName"
+                           name="name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactEmail">Email address *</label>
+
+                    <input type="email"
+                           id="contactEmail"
+                           name="email"
+                           placeholder="Enter your email address"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactSubject">Subject *</label>
+
+                    <input type="text"
+                           id="contactSubject"
+                           name="subject"
+                           placeholder="Enter a subject"
+                           required>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactMessage">Your message *</label>
+
+                    <textarea id="contactMessage"
+                              name="message"
+                              rows="6"
+                              placeholder="How can we help you?"
+                              required></textarea>
+                </div>
+
+                <p class="contact-demo-note">
+                    This is a demonstration form. Please do not
+                    enter confidential or sensitive information.
+                </p>
+
+                <button type="submit" class="contact-submit">
+                    Send message &rarr;
+                </button>
+
+            </form>
+
+            <div id="contactSuccess"
+                 class="contact-success"
+                 tabindex="-1"
+                 hidden>
+
+                <span class="contact-check" aria-hidden="true">✓</span>
+
+                <h2>Thank you for reaching out!</h2>
+
+                <p>
+                    Your form has been completed
+                    successfully.
+                </p>
+
+                <button type="button"
+                        id="anotherMessage"
+                        class="contact-submit">
+                    Send another message
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Contact and support information -->
+
+        <aside class="contact-support">
+
+            <h2>Contact &amp; support</h2>
+
+            <div class="support-item">
+
+                <h3>Our community</h3>
+
+                <p>Newham, East London</p>
+
+            </div>
+
+            <div class="support-item">
+
+                <h3>Mental health support</h3>
+
+                <p>
+                    Explore NHS mental health and wellbeing
+                    resources for professional advice and guidance.
+                </p>
+
+                <a href="https://www.nhs.uk/mental-health/">
+                    Explore NHS resources &rarr;
+                </a>
+
+            </div>
+
+            <div class="support-item">
+
+                <h3>Need urgent support?</h3>
+
+                <p>
+                    WellTogether is not an emergency or clinical service.
+                    If someone is in immediate danger, call 999.
+                </p>
+
+                <a href="https://www.nhs.uk/mental-health/">
+                    Find professional support &rarr;
+                </a>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+    <!-- Frequently asked questions -->
+
+    <section class="contact-faq">
+
+        <h2>Frequently asked questions</h2>
+
+        <details>
+            <summary>Are wellbeing sessions free?</summary>
+
+            <p>
+                All sessions displayed on this educational
+                prototype are free demonstration activities.
+            </p>
+        </details>
+
+        <details>
+            <summary>How do I book a session?</summary>
+
+            <p>
+                Visit our <a href="booking.html">Booking page</a>,
+                choose a session, select your preferred date and time,
+                enter your details and review your booking.
+            </p>
+        </details>
+
+        <details>
+            <summary>Who can use WellTogether?</summary>
+
+            <p>
+                WellTogether is designed for adults of different
+                ages and backgrounds who want to explore wellbeing
+                activities and community connections.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I change my booking?</summary>
+
+            <p>
+                You can return to earlier steps before confirming
+                your booking. As this is a demonstration website,
+                no real reservations are created.
+            </p>
+        </details>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <div>
+            <div class="footer-brand">WellTogether</div>
+            <p>Wellbeing begins with connection.</p>
+            <p>Newham, East London</p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <a href="services.html">Our services</a>
+            <a href="events.html">Upcoming events</a>
+            <a href="community.html">Community stories</a>
+        </div>
+
+        <div>
+            <h3>Get in touch</h3>
+            <a href="booking.html">Book a session</a>
+            <a href="contact.html">Contact &amp; support</a>
+            <a href="https://www.nhs.uk/mental-health/">
+                NHS wellbeing resources
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 WellTogether |
+            Educational website prototype
+        </p>
+    </div>
+
+</footer>
+
+</body>
+</html>

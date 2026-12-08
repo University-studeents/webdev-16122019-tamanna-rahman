@@ -559,3 +559,75 @@ if (
 
     displayStory();
 }
+
+// ==================================
+// CONTACT FORM
+// ==================================
+
+const contactForm = document.getElementById("contactForm");
+const contactSuccess = document.getElementById("contactSuccess");
+const anotherMessage = document.getElementById("anotherMessage");
+
+if (contactForm && contactSuccess && anotherMessage) {
+
+    const contactInputs = contactForm.querySelectorAll(
+        "input[required], textarea[required]"
+    );
+
+    contactInputs.forEach(function (field) {
+
+        field.addEventListener("input", function () {
+            field.setCustomValidity("");
+        });
+
+    });
+
+    contactForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        let valid = true;
+
+        contactInputs.forEach(function (field) {
+
+            if (field.value.trim() === "") {
+
+                field.setCustomValidity(
+                    "Please complete this field."
+                );
+
+                valid = false;
+
+            } else {
+
+                field.setCustomValidity("");
+
+            }
+
+        });
+
+        if (!valid || !contactForm.checkValidity()) {
+
+            contactForm.reportValidity();
+
+            return;
+        }
+
+        contactForm.reset();
+
+        contactForm.hidden = true;
+        contactSuccess.hidden = false;
+        contactSuccess.focus();
+
+    });
+
+    anotherMessage.addEventListener("click", function () {
+
+        contactSuccess.hidden = true;
+        contactForm.hidden = false;
+
+        document.getElementById("contactName").focus();
+
+    });
+
+}

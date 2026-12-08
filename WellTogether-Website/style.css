@@ -1989,3 +1989,341 @@ button:focus-visible {
         transform: none;
     }
 }
+
+/* ==================================
+   CONTACT PAGE
+================================== */
+
+.contact-intro {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 60px 24px 40px;
+    text-align: center;
+}
+
+.contact-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #254D40;
+    margin-bottom: 24px;
+}
+
+.contact-intro p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #26332D;
+}
+
+/* Contact layout */
+
+.contact-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+.contact-form-card {
+    background: #FFFFFF;
+    border: 1px solid #E3E8DF;
+    border-radius: 18px;
+    padding: 40px;
+    min-width: 0;
+}
+
+.contact-form-card h2,
+.contact-support h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #254D40;
+    margin-bottom: 15px;
+}
+
+.contact-form-card p {
+    color: #26332D;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Contact fields */
+
+.contact-field {
+    margin-bottom: 24px;
+}
+
+.contact-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #254D40;
+    margin-bottom: 9px;
+}
+
+.contact-field input,
+.contact-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #AEBFB3;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #26332D;
+    background: #FFFFFF;
+}
+
+.contact-field input {
+    min-height: 50px;
+}
+
+.contact-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: #68766D;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    outline: 2px solid #254D40;
+    outline-offset: 2px;
+}
+
+.contact-form-card .contact-demo-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #527568;
+    margin-bottom: 18px;
+}
+
+.contact-submit {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    background: #254D40;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.contact-submit:hover {
+    background: #173B30;
+}
+
+/* Support information */
+
+.contact-support {
+    background: #E4EDE3;
+    border-radius: 18px;
+    padding: 32px;
+}
+
+.support-item {
+    border-bottom: 1px solid #B8CDBE;
+    padding: 25px 0;
+}
+
+.support-item:last-child {
+    border-bottom: none;
+}
+
+.support-item h3 {
+    color: #254D40;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.support-item p {
+    color: #26332D;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.support-item a {
+    color: #254D40;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Frequently asked questions */
+
+.contact-faq {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 70px;
+}
+
+.contact-faq h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    text-align: center;
+    color: #254D40;
+    margin-bottom: 32px;
+}
+
+.contact-faq details {
+    background: #FFFFFF;
+    border: 1px solid #E3E8DF;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.contact-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    color: #254D40;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.contact-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.contact-faq summary::after {
+    content: "+";
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.contact-faq details[open] summary::after {
+    content: "−";
+}
+
+.contact-faq details[open] summary {
+    border-bottom: 1px solid #E3E8DF;
+}
+
+.contact-faq details p {
+    padding: 20px 24px;
+    font-size: 15px;
+    color: #26332D;
+    line-height: 1.8;
+}
+
+.contact-faq a {
+    color: #254D40;
+    text-decoration: underline;
+}
+
+/* Submission confirmation */
+
+.contact-success {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.contact-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #E4EDE3;
+    color: #254D40;
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.contact-form-card [hidden] {
+    display: none !important;
+}
+
+/* Keyboard accessibility */
+
+.contact-submit:focus-visible,
+.contact-faq summary:focus-visible,
+.contact-support a:focus-visible,
+.contact-faq a:focus-visible {
+    outline: 3px solid #254D40;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .contact-intro h1 {
+        font-size: 44px;
+    }
+
+    .contact-layout {
+        gap: 24px;
+    }
+
+    .contact-form-card,
+    .contact-support {
+        padding: 28px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .contact-intro {
+        padding: 40px 20px 30px;
+    }
+
+    .contact-intro h1 {
+        font-size: 36px;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        padding: 0 20px 40px;
+    }
+
+    .contact-form-card,
+    .contact-support {
+        padding: 24px;
+    }
+
+    .contact-form-card h2,
+    .contact-support h2,
+    .contact-faq h2 {
+        font-size: 28px;
+    }
+
+    .contact-faq {
+        padding: 0 20px 40px;
+    }
+
+    .contact-faq summary {
+        font-size: 15px;
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-submit {
+        transition: none;
+    }
+}
