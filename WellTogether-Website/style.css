@@ -2327,3 +2327,35 @@ button:focus-visible {
         transition: none;
     }
 }
+/* Mobile navigation */
+@media (max-width: 700px) {
+
+    .menu {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #A8D3C6;
+        color: #254D40;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    #nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    #nav.open {
+        display: flex;
+    }
+
+    #nav a {
+        padding: 12px;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}

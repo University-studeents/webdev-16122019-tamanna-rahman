@@ -631,3 +631,19 @@ if (contactForm && contactSuccess && anotherMessage) {
     });
 
 }
+// Mobile hamburger navigation
+
+{
+    const menuButton = document.querySelector(".menu");
+    const navigation = document.getElementById("nav");
+
+    if (menuButton && navigation) {
+        menuButton.addEventListener("click", function () {
+
+            const isOpen = navigation.classList.toggle("open");
+
+            menuButton.setAttribute("aria-expanded", isOpen);
+
+        });
+    }
+}
